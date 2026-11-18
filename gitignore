@@ -1,0 +1,34 @@
+# --- Android / Kotlin / IntelliJ ---
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# --- Python / Flask ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# --- Secrets ---
+.env
+*.env
+secrets.*
+
+# --- OS ---
+.DS_Store
+Thumbs.db
