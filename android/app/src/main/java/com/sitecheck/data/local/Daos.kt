@@ -12,6 +12,8 @@ interface InspectionDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun inserer(inspection: InspectionEntity)
 
+
+
     @Update
     suspend fun mettreAJour(inspection: InspectionEntity)
 

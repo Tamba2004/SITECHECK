@@ -1,0 +1,53 @@
+{
+  "uuid": "ae4282a6-812e-4b70-8068-55c3a49a127b",
+  "templateId": 1,
+  "siteId": 1,
+  "userId": 1,
+  "creeLe": 1796775682314,
+  "signeLe": 1796776089706,
+  "reponses": [
+    {
+      "questionId": 102,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 103,
+      "valeur": "CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 105,
+      "valeur": "mnbvcxcvbjhg",
+      "commentaire": null
+    },
+    {
+      "questionId": 101,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 104,
+      "valeur": "8",
+      "commentaire": null
+    }
+  ],
+  "anomalies": [
+    {
+      "questionId": 102,
+      "description": "Les planchers sont complets et sans jeu",
+      "gravite": "CRITIQUE",
+      "statut": "OUVERTE"
+    },
+    {
+      "questionId": 101,
+      "description": "Les garde-corps sont en place et solides",
+      "gravite": "MAJEURE",
+      "statut": "OUVERTE"
+    }
+  ],
+  "photos": [
+    "ae4282a6-812e-4b70-8068-55c3a49a127b_1796775753288.jpg"
+  ],
+  "signature": "ae4282a6-812e-4b70-8068-55c3a49a127b.png"
+}

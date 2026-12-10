@@ -1,0 +1,48 @@
+{
+  "uuid": "a1ebc058-37a3-4137-b822-ec30ec0b21fe",
+  "templateId": 3,
+  "siteId": 2,
+  "userId": 1,
+  "creeLe": 1796778015062,
+  "signeLe": 1796778116952,
+  "reponses": [
+    {
+      "questionId": 301,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 302,
+      "valeur": "CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 303,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 304,
+      "valeur": "34",
+      "commentaire": null
+    }
+  ],
+  "anomalies": [
+    {
+      "questionId": 301,
+      "description": "Les freins fonctionnent correctement",
+      "gravite": "CRITIQUE",
+      "statut": "OUVERTE"
+    },
+    {
+      "questionId": 303,
+      "description": "Les feux et clignotants fonctionnent",
+      "gravite": "MAJEURE",
+      "statut": "OUVERTE"
+    }
+  ],
+  "photos": [
+    "a1ebc058-37a3-4137-b822-ec30ec0b21fe_1796778053139.jpg"
+  ],
+  "signature": "a1ebc058-37a3-4137-b822-ec30ec0b21fe.png"
+}

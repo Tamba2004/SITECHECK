@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.sitecheck.data.local.*
 import com.sitecheck.data.model.Question
 import com.sitecheck.data.model.TypeQuestion
+import com.sitecheck.sync.Synchro
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -22,6 +23,14 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
     val photos = mutableStateListOf<String>()
     val historique = db.inspectionDao().toutes()
 
+    var synchroMessage by mutableStateOf("")
+        private set
+    var synchroEnCours by mutableStateOf(false)
+        private set
+
+    var signee by mutableStateOf(false)
+        private set
+
     var siteId by mutableStateOf(1)
         private set
 
@@ -33,6 +42,24 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
         siteId = 1
         reponses.clear()
         photos.clear()
+        signee = false
+    }
+
+    // Rouvre un brouillon : recharge l'inspection, les réponses et les photos
+    fun reprendre(uuid: String, onPret: (Int) -> Unit) {
+        viewModelScope.launch {
+            val existante = db.inspectionDao().parUuid(uuid) ?: return@launch
+            val reps = db.answerDao().parInspection(uuid)
+            val phs = db.photoDao().parInspection(uuid)
+            inspection = existante
+            siteId = existante.siteId
+            signee = existante.signature != null
+            reponses.clear()
+            reps.forEach { reponses[it.questionId] = it.valeur }
+            photos.clear()
+            phs.forEach { photos.add(it.chemin) }
+            onPret(existante.templateId)
+        }
     }
 
     fun choisirSite(id: Int) {
@@ -89,15 +116,48 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    // Retourne null si tout est correct, sinon un message d'erreur
+    fun nouveauFichierSignature(): File {
+        val dossier = File(getApplication<Application>().filesDir, "signatures").apply { mkdirs() }
+        return File(dossier, "${inspection.uuid}.png")
+    }
+
+    fun enregistrerSignature(chemin: String) {
+        signee = true
+        val maj = inspection.copy(signature = chemin, signeLe = System.currentTimeMillis())
+        inspection = maj
+        viewModelScope.launch {
+            verrou.withLock { db.inspectionDao().inserer(maj) }
+        }
+    }
+
+    // Envoie les inspections EN_ATTENTE ou ERREUR au serveur Flask
+    fun synchroniser() {
+        if (synchroEnCours) return
+        synchroEnCours = true
+        synchroMessage = "Envoi en cours..."
+        viewModelScope.launch {
+            val r = Synchro.envoyerTout(getApplication())
+            synchroMessage = when {
+                r.envoyees == 0 && r.erreurs == 0 -> "Rien à envoyer"
+                r.erreurs == 0 -> "${r.envoyees} inspection(s) envoyée(s)"
+                else -> "${r.envoyees} envoyée(s), ${r.erreurs} en erreur : vérifie le serveur"
+            }
+            synchroEnCours = false
+        }
+    }
+
+    // Marque l'inspection comme terminée, puis tente l'envoi tout de suite
     fun terminer(onFini: () -> Unit) {
         val finale = inspection.copy(statutSync = "EN_ATTENTE")
         inspection = finale
         viewModelScope.launch {
             verrou.withLock { db.inspectionDao().inserer(finale) }
             onFini()
+            synchroniser()
         }
     }
+
+    // Retourne null si tout est correct, sinon un message d'erreur
     fun valider(questions: List<Question>): String? {
         for (q in questions) {
             val valeur = reponses[q.id].orEmpty()
