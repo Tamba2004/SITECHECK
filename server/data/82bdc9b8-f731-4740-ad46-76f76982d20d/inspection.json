@@ -1,0 +1,35 @@
+{
+  "uuid": "82bdc9b8-f731-4740-ad46-76f76982d20d",
+  "templateId": 2,
+  "siteId": 1,
+  "userId": 1,
+  "creeLe": 1796778513205,
+  "signeLe": 1796778655698,
+  "reponses": [
+    {
+      "questionId": 201,
+      "valeur": "CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 202,
+      "valeur": "CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 203,
+      "valeur": "CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 204,
+      "valeur": "2001",
+      "commentaire": null
+    }
+  ],
+  "anomalies": [],
+  "photos": [
+    "82bdc9b8-f731-4740-ad46-76f76982d20d_1796778577910.jpg"
+  ],
+  "signature": "82bdc9b8-f731-4740-ad46-76f76982d20d.png"
+}

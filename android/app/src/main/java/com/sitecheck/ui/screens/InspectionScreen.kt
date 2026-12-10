@@ -83,6 +83,13 @@ fun InspectionScreen(
         ) { Text("Prendre une photo") }
         Text("${vm.photos.size} photo(s) ajoutée(s)")
         Text("${vm.nbAnomalies} anomalie(s) détectée(s)")
+        Spacer(Modifier.height(16.dp))
+        Text("Signature de l'inspecteur", style = MaterialTheme.typography.titleMedium)
+        SignaturePad(
+            onEnregistrer = { vm.enregistrerSignature(it.absolutePath) },
+            nouveauFichier = { vm.nouveauFichierSignature() }
+        )
+        Text(if (vm.signee) "Signature enregistrée" else "Signature manquante")
 
         Spacer(Modifier.height(24.dp))
         if (message.isNotEmpty()) {

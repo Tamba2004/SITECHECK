@@ -1,0 +1,52 @@
+{
+  "uuid": "d5149ce9-2b0c-4687-9450-55526859d2c2",
+  "templateId": 1,
+  "siteId": 1,
+  "userId": 1,
+  "creeLe": 1796794318228,
+  "signeLe": 1796794348664,
+  "reponses": [
+    {
+      "questionId": 101,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 102,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 103,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 104,
+      "valeur": "10",
+      "commentaire": null
+    }
+  ],
+  "anomalies": [
+    {
+      "questionId": 101,
+      "description": "Les garde-corps sont en place et solides",
+      "gravite": "MAJEURE",
+      "statut": "OUVERTE"
+    },
+    {
+      "questionId": 102,
+      "description": "Les planchers sont complets et sans jeu",
+      "gravite": "CRITIQUE",
+      "statut": "OUVERTE"
+    },
+    {
+      "questionId": 103,
+      "description": "La base est stable et de niveau",
+      "gravite": "CRITIQUE",
+      "statut": "OUVERTE"
+    }
+  ],
+  "photos": [],
+  "signature": "d5149ce9-2b0c-4687-9450-55526859d2c2.png"
+}

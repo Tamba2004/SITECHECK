@@ -1,0 +1,52 @@
+{
+  "uuid": "0e8180a3-288b-4155-b864-54347930ac89",
+  "templateId": 2,
+  "siteId": 1,
+  "userId": 1,
+  "creeLe": 1796794249911,
+  "signeLe": 1796794283877,
+  "reponses": [
+    {
+      "questionId": 201,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 202,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 203,
+      "valeur": "NON_CONFORME",
+      "commentaire": null
+    },
+    {
+      "questionId": 204,
+      "valeur": "2010",
+      "commentaire": null
+    }
+  ],
+  "anomalies": [
+    {
+      "questionId": 201,
+      "description": "L'extincteur est visible et accessible",
+      "gravite": "MINEURE",
+      "statut": "OUVERTE"
+    },
+    {
+      "questionId": 202,
+      "description": "La goupille et le scellé sont intacts",
+      "gravite": "MAJEURE",
+      "statut": "OUVERTE"
+    },
+    {
+      "questionId": 203,
+      "description": "Le manomètre est dans la zone verte",
+      "gravite": "CRITIQUE",
+      "statut": "OUVERTE"
+    }
+  ],
+  "photos": [],
+  "signature": "0e8180a3-288b-4155-b864-54347930ac89.png"
+}

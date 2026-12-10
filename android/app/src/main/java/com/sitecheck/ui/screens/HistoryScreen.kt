@@ -22,12 +22,27 @@ private fun libelleStatut(statut: String): String = when (statut) {
 }
 
 @Composable
-fun HistoryScreen(vm: InspectionViewModel, modifier: Modifier = Modifier) {
+fun HistoryScreen(
+    vm: InspectionViewModel,
+    onReprendre: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val inspections by vm.historique.collectAsState(initial = emptyList())
     val format = remember { SimpleDateFormat("d MMM yyyy, HH:mm", Locale.CANADA_FRENCH) }
 
     Column(modifier.fillMaxSize().padding(16.dp)) {
         Text("Historique", style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.height(12.dp))
+
+        Button(
+            onClick = { vm.synchroniser() },
+            enabled = !vm.synchroEnCours,
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) { Text("Synchroniser") }
+        if (vm.synchroMessage.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            Text(vm.synchroMessage, style = MaterialTheme.typography.titleSmall)
+        }
         Spacer(Modifier.height(16.dp))
 
         if (inspections.isEmpty()) {
@@ -38,7 +53,12 @@ fun HistoryScreen(vm: InspectionViewModel, modifier: Modifier = Modifier) {
             items(inspections, key = { it.uuid }) { i ->
                 val formulaire = Formulaires.modeleParId(i.templateId)?.nom ?: "Formulaire ${i.templateId}"
                 val site = Formulaires.siteParId(i.siteId)?.nom ?: "Site ${i.siteId}"
-                Card(modifier = Modifier.fillMaxWidth()) {
+                val brouillon = i.statutSync == "BROUILLON"
+                Card(
+                    onClick = { onReprendre(i.uuid) },
+                    enabled = brouillon,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Column(Modifier.padding(16.dp)) {
                         Text(formulaire, style = MaterialTheme.typography.titleMedium)
                         Text(site)
@@ -49,6 +69,7 @@ fun HistoryScreen(vm: InspectionViewModel, modifier: Modifier = Modifier) {
                             color = if (i.statutSync == "ERREUR") MaterialTheme.colorScheme.error
                             else MaterialTheme.colorScheme.primary
                         )
+                        if (brouillon) Text("Touchez pour reprendre")
                     }
                 }
             }
